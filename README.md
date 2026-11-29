@@ -2,10 +2,10 @@
 
 # 龙屏 · ryuo-studio
 
-给 ROG 龙王 4 代（RYUO IV SLC 360 ARGB）冷头上那块 2240×1080 曲面屏用的 Linux 方案：自己写的驱动、七套可切换主题、Claude / Codex / Grok / Cursor 的额度面板，还有一个只开在本机的网页管理器。不依赖 Armoury Crate 或 InfoHub，不改屏幕系统，不碰固件。
+给 ROG 龙王 4 代（RYUO IV SLC 360 ARGB）冷头上那块 2240×1080 曲面屏用的 Linux 方案：自己写的驱动、七套可切换主题、Claude / Codex / Grok / Cursor 的额度面板，还有一个只开在本机的网页管理器。不依赖 Armoury Crate 或 InfoHub，不改屏幕系统，不碰固件。驱动、屏上原生实时面板、网页管理器与计划任务安装也支持 [Windows 11](#windows)。
 
-[![MIT](https://img.shields.io/github/license/zleo-ai/ryuo-studio)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/zleo-ai/ryuo-studio)](https://github.com/zleo-ai/ryuo-studio/stargazers)
+[![MIT](https://img.shields.io/github/license/zleo-ai/rog-studio)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/zleo-ai/rog-studio)](https://github.com/zleo-ai/rog-studio/stargazers)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Linux · Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-555555)](#windows)
 
@@ -37,8 +37,8 @@
 需要 Python 3.11 以上。下面几条不连屏幕也能跑，都在这台环境里跑过。
 
 ```bash
-git clone https://github.com/zleo-ai/ryuo-studio.git
-cd ryuo-studio
+git clone https://github.com/zleo-ai/rog-studio.git
+cd rog-studio
 
 # 管理器，只听 127.0.0.1:7788
 python3 -I app/server.py
@@ -113,7 +113,7 @@ bash desktop/install.sh --no-auto  # 只装，点图标才启动
 
 `tools/snapshot.py` 先问 magpie 的 `magpie accounts --json`（装了的话），缺的窗口再从一份快照 JSON 里补。路径用 `RYUO_QUOTA_SNAPSHOT` 指定，默认是 `~/.local/state/aios/quota-snapshot.json`。格式是 `{"generated_at_ms", "providers":[{"windows":[{"id","used_pct","resets_at_ms", ...}]}]}`，窗口 id 写在 `snapshot.py` 开头。
 
-面板上四格默认是 Claude、Codex、Grok、Cursor。想换掉某一家，在 `config.json` 里写 `"quota_slots": ["claude", "agy", "grok", "cursor"]`（顺序就是格子的顺序，最多四家，认得的有 `claude` `codex` `grok` `cursor` `agy`）；删掉这个键回到默认。`agy` 那格面板上写 Gemini，用 Gemini 的图标，优先直调本机 `agy -p /usage --output-format json` 取 7 天与 5 小时窗口（未装或拉不到时写「暂无数据」）。
+面板上四格默认是 Claude、Codex、Grok、Cursor。想换掉某一家，在 `config.json` 里写 `"quota_slots": ["claude", "agy", "grok", "cursor"]`（顺序就是格子的顺序，最多四家，认得的有 `claude` `codex` `grok` `cursor` `agy`，其中 `agy` 为 Antigravity CLI）；删掉这个键回到默认。`agy` 那格面板上写 Gemini，用 Gemini 的图标，优先直调本机 `agy -p /usage --output-format json` 取 7 天与 5 小时窗口（未装或拉不到时写「暂无数据」）。
 
 哪一家这次没读到额度，它的格子照样占着，数字写破折号、说明写「暂无数据」，不编数，也不会悄悄少一家。没有 magpie、也没有这份快照时，面板不会编数。`snapshot.py` 目前会因为一个窗口都没有而退出，管理器里的效果图就出不来。管理器页面、主题切换和驱动演练不受影响。
 
