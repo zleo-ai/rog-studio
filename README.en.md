@@ -2,10 +2,10 @@
 
 # Ryuo Studio
 
-A Linux stack for the 2240×1080 curved screen on the ROG RYUO IV SLC 360 ARGB: a clean-room HID driver, seven switchable themes, a quota panel for Claude, Codex, Grok, and Cursor, and a web manager that binds to localhost only. It does not use Armoury Crate or InfoHub, and it does not touch the screen's system or firmware.
+A Linux stack for the 2240×1080 curved screen on the ROG RYUO IV SLC 360 ARGB: a clean-room HID driver, seven switchable themes, a quota panel for Claude, Codex, Grok, and Cursor, and a web manager that binds to localhost only. It does not use Armoury Crate or InfoHub, and it does not touch the screen's system or firmware. The driver, native on-screen panel, web manager, and scheduled-task installer also run on [Windows 11](#windows).
 
-[![MIT](https://img.shields.io/github/license/zleo-ai/ryuo-studio)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/zleo-ai/ryuo-studio)](https://github.com/zleo-ai/ryuo-studio/stargazers)
+[![MIT](https://img.shields.io/github/license/zleo-ai/rog-studio)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/zleo-ai/rog-studio)](https://github.com/zleo-ai/rog-studio/stargazers)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Linux · Windows](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-555555)](#windows)
 
@@ -37,8 +37,8 @@ Dry-run is the default. Until `device_enabled` is set in the config file, every 
 Python 3.11 or newer. None of these talk to hardware. They were run in a clean environment while this README was written.
 
 ```bash
-git clone https://github.com/zleo-ai/ryuo-studio.git
-cd ryuo-studio
+git clone https://github.com/zleo-ai/rog-studio.git
+cd rog-studio
 
 # manager, 127.0.0.1:7788 only
 python3 -I app/server.py
@@ -115,7 +115,7 @@ Both paths need a heartbeat every second (CPU and GPU temperature). After about 
 
 `tools/snapshot.py` asks magpie (`magpie accounts --json`) when it is installed, then fills any missing windows from a snapshot JSON. Point `RYUO_QUOTA_SNAPSHOT` at the file. The default path is `~/.local/state/aios/quota-snapshot.json`. The shape is `{"generated_at_ms", "providers":[{"windows":[{"id","used_pct","resets_at_ms", ...}]}]}`. Window ids are listed at the top of `snapshot.py`.
 
-The four slots default to Claude, Codex, Grok, and Cursor. To swap one out, set `"quota_slots": ["claude", "agy", "grok", "cursor"]` in `config.json` (slot order, up to four; known keys are `claude` `codex` `grok` `cursor` `agy`). Remove the key to go back to the default. The `agy` slot is labelled Gemini and uses the Gemini icon; it queries `agy -p /usage --output-format json` for its 7-day and 5-hour windows (falling back to 暂无数据 / "no data" when unavailable).
+The four slots default to Claude, Codex, Grok, and Cursor. To swap one out, set `"quota_slots": ["claude", "agy", "grok", "cursor"]` in `config.json` (slot order, up to four; known keys are `claude` `codex` `grok` `cursor` `agy`, where `agy` is the Antigravity CLI). Remove the key to go back to the default. The `agy` slot is labelled Gemini and uses the Gemini icon; it queries `agy -p /usage --output-format json` for its 7-day and 5-hour windows (falling back to 暂无数据 / "no data" when unavailable).
 
 When a provider could not be read this time, its slot stays in place with a dash and 暂无数据. Nothing is made up and no provider silently disappears. With neither source, the panel does not invent numbers. `snapshot.py` currently exits because it has no window to rank, and the manager's preview render fails. The manager page, theme switching, and the driver dry-run still work.
 
